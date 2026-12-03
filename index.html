@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Ruang Cerita Team Building & Fun Trip 2026 - SAMCHICK</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Library Pembuat PDF (jsPDF + AutoTable) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,9 +26,20 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- Modal Overlay Proses PDF Massal -->
+  <div id="pdfOverlay" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl space-y-3">
+      <div class="w-12 h-12 border-4 border-red-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+      <h3 id="pdfOverlayTitle" class="text-base font-extrabold text-slate-900">Menyiapkan Dokumen PDF...</h3>
+      <p id="pdfOverlayDesc" class="text-xs text-slate-500 leading-relaxed">
+        Sedang menyusun format 1 orang per 1 lembar A4 dari database Spreadsheet. Mohon tunggu sebentar...
+      </p>
+    </div>
+  </div>
+
   <!-- Header -->
   <header class="bg-gradient-to-r from-red-700 via-red-600 to-rose-600 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
       <div>
         <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-1">
           <span>SAMCHICK • Google Form Live Sync</span>
@@ -38,13 +52,32 @@
         </p>
       </div>
 
-      <div class="flex items-center justify-between sm:justify-end gap-2 pt-1 sm:pt-0">
+      <!-- Toolbar Aksi: Ukuran Teks, PDF Tunggal, PDF Semua, Sync -->
+      <div class="flex flex-wrap items-center gap-2 pt-1 lg:pt-0">
         <!-- Pengatur Ukuran Teks -->
-        <div class="inline-flex rounded-xl bg-white/15 p-1 text-xs font-bold" title="Atur ukuran teks jawaban">
-          <button type="button" onclick="setFontSize('text-sm')" class="font-btn px-3 py-1.5 rounded-lg hover:bg-white/20 transition" data-size="text-sm">A-</button>
-          <button type="button" onclick="setFontSize('text-[15px]')" class="font-btn px-3 py-1.5 rounded-lg bg-white text-red-700 shadow-sm transition" data-size="text-[15px]">A</button>
-          <button type="button" onclick="setFontSize('text-[17px] sm:text-lg')" class="font-btn px-3 py-1.5 rounded-lg hover:bg-white/20 transition" data-size="text-[17px] sm:text-lg">A+</button>
+        <div class="inline-flex rounded-xl bg-white/15 p-1 text-xs font-bold" title="Atur ukuran teks tampilan">
+          <button type="button" onclick="setFontSize('text-sm')" class="font-btn px-2.5 py-1.5 rounded-lg hover:bg-white/20 transition" data-size="text-sm">A-</button>
+          <button type="button" onclick="setFontSize('text-[15px]')" class="font-btn px-2.5 py-1.5 rounded-lg bg-white text-red-700 shadow-sm transition" data-size="text-[15px]">A</button>
+          <button type="button" onclick="setFontSize('text-[17px] sm:text-lg')" class="font-btn px-2.5 py-1.5 rounded-lg hover:bg-white/20 transition" data-size="text-[17px] sm:text-lg">A+</button>
         </div>
+
+        <!-- Tombol Download PDF 1 Peserta -->
+        <button type="button" onclick="downloadSinglePDF()" id="btnPdfSingle"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>PDF Peserta Ini</span>
+        </button>
+
+        <!-- Tombol Download PDF Seluruh Peserta -->
+        <button type="button" onclick="downloadAllParticipantsPDF()" id="btnPdfAll"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4 text-slate-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+          </svg>
+          <span>PDF Semua Peserta</span>
+        </button>
 
         <!-- Tombol Sync Data Form Terbaru -->
         <button type="button" onclick="refreshLatestData()" id="btnRefresh"
@@ -52,7 +85,7 @@
           <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          <span>Sync Form</span>
+          <span>Sync</span>
         </button>
       </div>
     </div>
@@ -130,6 +163,11 @@
             <p id="mobileHeaderNama" class="text-sm font-extrabold truncate">-</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Tombol Cepat PDF di Sticky Bar HP -->
+            <button type="button" onclick="downloadSinglePDF()" aria-label="Download PDF Peserta Ini"
+              class="px-2.5 h-9 rounded-xl bg-amber-400 text-slate-950 active:scale-95 flex items-center justify-center text-[11px] font-extrabold transition">
+              PDF
+            </button>
             <button type="button" id="mobileBtnPrev" onclick="navigateParticipant(-1, true)" aria-label="Peserta sebelumnya"
               class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 disabled:opacity-35 flex items-center justify-center text-xs font-extrabold transition">
               ◀
@@ -141,7 +179,7 @@
           </div>
         </div>
 
-        <!-- Daftar Kartu Pertanyaan & Jawaban (Lebar Penuh, Nyaman Dibaca di HP) -->
+        <!-- Daftar Kartu Pertanyaan & Jawaban -->
         <div id="mobileCardsContainer" class="space-y-3"></div>
       </div>
 
@@ -226,6 +264,179 @@
         setLoading(false);
       }
     }
+
+    // ==================== FUNGSI GENERATOR PDF (1 ORANG = 1 LEMBAR A4) ====================
+
+    function sanitizeFileName(name) {
+      return String(name || "Peserta")
+        .trim()
+        .replace(/[^a-zA-Z0-9\s_-]/g, "")
+        .replace(/\s+/g, "_");
+    }
+
+    // Menghitung ukuran font & padding optimal agar 1 peserta selalu muat dalam 1 lembar A4 (297mm)
+    function findOptimalFitLayout(nama, rows) {
+      const { jsPDF } = window.jspdf;
+      let fontSize = 8.4;
+      let cellPadding = 1.65;
+
+      while (fontSize >= 5.2) {
+        const testDoc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+        drawParticipantTableOnly(testDoc, rows, fontSize, cellPadding);
+        if (testDoc.internal.getNumberOfPages() === 1) {
+          return { fontSize, cellPadding };
+        }
+        fontSize = Number((fontSize - 0.35).toFixed(2));
+        cellPadding = Math.max(0.75, Number((cellPadding - 0.1).toFixed(2)));
+      }
+      return { fontSize: 5.2, cellPadding: 0.75 };
+    }
+
+    function drawParticipantTableOnly(doc, rows, fontSize, cellPadding) {
+      const tableBody = rows.map(r => [r.no, r.pertanyaan, r.jawaban]);
+      doc.autoTable({
+        startY: 26,
+        margin: { top: 26, right: 9, bottom: 9, left: 9 },
+        head: [["No", "Pertanyaan Refleksi", "Jawaban Peserta"]],
+        body: tableBody,
+        theme: "grid",
+        styles: {
+          font: "helvetica",
+          fontSize: fontSize,
+          cellPadding: cellPadding,
+          textColor: [15, 23, 42],
+          lineColor: [203, 213, 225],
+          lineWidth: 0.2,
+          overflow: "linebreak",
+          valign: "top"
+        },
+        headStyles: {
+          fillColor: [15, 23, 42],
+          textColor: [255, 255, 255],
+          fontStyle: "bold",
+          fontSize: Math.min(8.5, fontSize + 0.3),
+          cellPadding: 1.8
+        },
+        columnStyles: {
+          0: { cellWidth: 9, halign: "center", fontStyle: "bold", textColor: [100, 116, 139] },
+          1: { cellWidth: 75, fontStyle: "bold", fillColor: [248, 250, 252] },
+          2: { cellWidth: 108 }
+        },
+        alternateRowStyles: {
+          fillColor: [255, 255, 255]
+        }
+      });
+    }
+
+    function renderParticipantPageOnPDF(doc, participant, pageIndex, totalPages) {
+      if (pageIndex > 0) {
+        doc.addPage("a4", "portrait");
+      }
+
+      // Header Banner Merah SAMCHICK
+      doc.setFillColor(185, 28, 28);
+      doc.roundedRect(9, 8, 192, 15.5, 2, 2, "F");
+
+      // Sub-judul kecil
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7);
+      doc.setTextColor(254, 202, 202);
+      doc.text("SAMCHICK  •  RUANG CERITA TEAM BUILDING & FUN TRIP 2026", 13, 13);
+
+      // Nama Peserta Besar
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12.5);
+      doc.setTextColor(255, 255, 255);
+      doc.text(String(participant.nama || "-"), 13, 19.8);
+
+      // Penomoran Lembar di Kanan Atas
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(254, 226, 226);
+      doc.text(`Lembar ${pageIndex + 1} dari ${totalPages}`, 197, 13, { align: "right" });
+      doc.text("1 Peserta / Lembar A4", 197, 19.8, { align: "right" });
+
+      // Hitung ukuran presisi agar 13 pertanyaan pas 1 halaman A4
+      const layout = findOptimalFitLayout(participant.nama, participant.rows);
+      drawParticipantTableOnly(doc, participant.rows, layout.fontSize, layout.cellPadding);
+
+      // Footer tipis di bagian bawah halaman
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(6.5);
+      doc.setTextColor(148, 163, 184);
+      doc.text("Ruang Cerita Team Building & Fun Trip 2026 — SAMCHICK", 105, 293, { align: "center" });
+    }
+
+    // 1. Download PDF Khusus 1 Peserta Aktif
+    function downloadSinglePDF() {
+      if (!currentSelectedName || !currentRows || currentRows.length === 0) {
+        alert("Data peserta belum selesai dimuat.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+
+      renderParticipantPageOnPDF(
+        doc,
+        { nama: currentSelectedName, rows: currentRows },
+        0,
+        1
+      );
+
+      doc.save(`Ruang_Cerita_${sanitizeFileName(currentSelectedName)}.pdf`);
+    }
+
+    // 2. Download PDF Seluruh Peserta (1 File PDF, 1 Orang = 1 Lembar A4)
+    async function downloadAllParticipantsPDF() {
+      const overlay = document.getElementById("pdfOverlay");
+      const titleEl = document.getElementById("pdfOverlayTitle");
+      const descEl = document.getElementById("pdfOverlayDesc");
+
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+      titleEl.textContent = "Mengambil Data Seluruh Peserta...";
+      descEl.textContent = `Sedang menarik jawaban ${allNames.length || "semua"} peserta dari Spreadsheet. Proses ini memakan waktu ±5–10 detik...`;
+
+      try {
+        const res = await fetch(`${GAS_URL}?action=all`);
+        const data = await res.json();
+
+        if (data.status !== "success" || !data.allParticipants || data.allParticipants.length === 0) {
+          throw new Error(data.message || "Gagal mengambil daftar seluruh peserta.");
+        }
+
+        const list = data.allParticipants;
+        titleEl.textContent = `Menyusun ${list.length} Lembar PDF A4...`;
+        descEl.textContent = "Mengatur tata letak otomatis agar setiap peserta pas 1 halaman A4...";
+
+        // Simpan ke cache lokal agar navigasi berikutnya instan
+        list.forEach(item => {
+          if (item.nama && item.rows) {
+            responseCache[item.nama] = { selectedNama: item.nama, rows: item.rows };
+          }
+        });
+
+        // Beri jeda 50ms agar UI overlay sempat ter-render sebelum proses PDF berjalan
+        await new Promise(resolve => setTimeout(resolve, 50));
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+
+        for (let i = 0; i < list.length; i++) {
+          renderParticipantPageOnPDF(doc, list[i], i, list.length);
+        }
+
+        doc.save(`Ruang_Cerita_Semua_Peserta_2026_(${list.length}_Lembar).pdf`);
+      } catch (err) {
+        alert("Gagal membuat PDF semua peserta: " + err.message + "\n\nPastikan Anda sudah melakukan Deploy > New version pada Google Apps Script.");
+      } finally {
+        overlay.classList.add("hidden");
+        overlay.classList.remove("flex");
+      }
+    }
+
+    // ==================== FUNGSI UI & NAVIGASI ====================
 
     function scrollToContentStart() {
       const target = document.getElementById("contentArea");
@@ -368,9 +579,9 @@
       currentFontSizeClass = sizeClass;
       document.querySelectorAll(".font-btn").forEach(btn => {
         if (btn.dataset.size === sizeClass) {
-          btn.className = "font-btn px-3 py-1.5 rounded-lg bg-white text-red-700 shadow-sm transition";
+          btn.className = "font-btn px-2.5 py-1.5 rounded-lg bg-white text-red-700 shadow-sm transition";
         } else {
-          btn.className = "font-btn px-3 py-1.5 rounded-lg hover:bg-white/20 transition";
+          btn.className = "font-btn px-2.5 py-1.5 rounded-lg hover:bg-white/20 transition";
         }
       });
       if (currentRows.length > 0) {
