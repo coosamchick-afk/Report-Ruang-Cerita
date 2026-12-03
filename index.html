@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Ruang Cerita Team Building & Fun Trip 2026 - SAMCHICK</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,8 +11,9 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f8fafc;
+      background-color: #f1f5f9;
       color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
     }
     .answer-text {
       white-space: pre-line;
@@ -23,31 +24,31 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-gradient-to-r from-red-700 via-red-600 to-rose-600 text-white shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <header class="bg-gradient-to-r from-red-700 via-red-600 to-rose-600 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-bold uppercase tracking-wider mb-1.5">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-1">
           <span>SAMCHICK • Google Form Live Sync</span>
         </div>
-        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight leading-snug">
           Ruang Cerita Team Building & Fun Trip 2026
         </h1>
         <p class="text-xs sm:text-sm text-red-100 mt-0.5">
-          Hasil refleksi & evaluasi peserta secara real-time dari database Spreadsheet
+          Hasil refleksi & evaluasi peserta secara real-time dari Spreadsheet
         </p>
       </div>
 
-      <div class="flex items-center gap-2 self-start sm:self-center">
+      <div class="flex items-center justify-between sm:justify-end gap-2 pt-1 sm:pt-0">
         <!-- Pengatur Ukuran Teks -->
         <div class="inline-flex rounded-xl bg-white/15 p-1 text-xs font-bold" title="Atur ukuran teks jawaban">
-          <button type="button" onclick="setFontSize('text-sm')" class="font-btn px-2.5 py-1.5 rounded-lg hover:bg-white/20 transition" data-size="text-sm">A-</button>
-          <button type="button" onclick="setFontSize('text-[15px]')" class="font-btn px-2.5 py-1.5 rounded-lg bg-white text-red-700 shadow-sm transition" data-size="text-[15px]">A</button>
-          <button type="button" onclick="setFontSize('text-base sm:text-lg')" class="font-btn px-2.5 py-1.5 rounded-lg hover:bg-white/20 transition" data-size="text-base sm:text-lg">A+</button>
+          <button type="button" onclick="setFontSize('text-sm')" class="font-btn px-3 py-1.5 rounded-lg hover:bg-white/20 transition" data-size="text-sm">A-</button>
+          <button type="button" onclick="setFontSize('text-[15px]')" class="font-btn px-3 py-1.5 rounded-lg bg-white text-red-700 shadow-sm transition" data-size="text-[15px]">A</button>
+          <button type="button" onclick="setFontSize('text-[17px] sm:text-lg')" class="font-btn px-3 py-1.5 rounded-lg hover:bg-white/20 transition" data-size="text-[17px] sm:text-lg">A+</button>
         </div>
 
         <!-- Tombol Sync Data Form Terbaru -->
         <button type="button" onclick="refreshLatestData()" id="btnRefresh"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-red-700 hover:bg-red-50 font-extrabold text-xs shadow-md transition active:scale-95">
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-red-700 hover:bg-red-50 font-extrabold text-xs shadow-sm transition active:scale-95">
           <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
@@ -58,47 +59,45 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4">
 
     <!-- Panel Pilih Nama (Dropdown Dinamis) -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+    <section class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-3.5 sm:p-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-end">
         
         <!-- Filter Pencarian Cepat -->
         <div class="lg:col-span-4">
-          <label for="searchNama" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+          <label for="searchNama" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
             Cari Nama Peserta
           </label>
-          <div class="relative">
-            <input type="text" id="searchNama" oninput="filterDropdownNames()" placeholder="Ketik nama untuk menyaring..."
-              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-600 transition" />
-          </div>
+          <input type="text" id="searchNama" oninput="filterDropdownNames()" placeholder="Ketik nama untuk menyaring..."
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-600 transition" />
         </div>
 
         <!-- Dropdown Nama Dinamis (Sesuai Sel A1) -->
         <div class="lg:col-span-5">
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="namaSelect" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">
+          <div class="flex items-center justify-between mb-1">
+            <label for="namaSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
               Pilih Nama (Kolom A1)
             </label>
-            <span id="totalPesertaBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-red-50 text-red-700">
-              Memuat peserta...
+            <span id="totalPesertaBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-red-50 text-red-700">
+              Memuat...
             </span>
           </div>
-          <select id="namaSelect" onchange="onSelectNama(this.value)"
-            class="w-full rounded-xl border-2 border-red-600/80 bg-white px-3.5 py-2.5 text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-red-500/30 cursor-pointer">
+          <select id="namaSelect" onchange="onSelectNama(this.value, false)"
+            class="w-full rounded-xl border-2 border-red-600/85 bg-white px-3.5 py-2.5 text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-red-500/30 cursor-pointer">
             <option value="">Memuat daftar nama...</option>
           </select>
         </div>
 
         <!-- Navigasi Sebelumnya / Berikutnya -->
-        <div class="lg:col-span-3 flex items-center gap-2">
-          <button type="button" id="btnPrev" onclick="navigateParticipant(-1)"
-            class="flex-1 py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-extrabold text-slate-700 transition">
+        <div class="lg:col-span-3 grid grid-cols-2 gap-2">
+          <button type="button" id="btnPrev" onclick="navigateParticipant(-1, false)"
+            class="py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-extrabold text-slate-700 transition">
             ◀ Sebelumnya
           </button>
-          <button type="button" id="btnNext" onclick="navigateParticipant(1)"
-            class="flex-1 py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-extrabold text-slate-700 transition">
+          <button type="button" id="btnNext" onclick="navigateParticipant(1, false)"
+            class="py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-extrabold text-slate-700 transition">
             Berikutnya ▶
           </button>
         </div>
@@ -106,43 +105,71 @@
       </div>
     </section>
 
-    <!-- Tabel Pertanyaan Tetap & Jawaban Dinamis -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
-      <!-- Bar Status Loading -->
-      <div id="loadingBar" class="hidden h-1 w-full bg-red-100 overflow-hidden">
-        <div class="h-full bg-red-600 animate-pulse w-full"></div>
-      </div>
+    <!-- Bar Status Loading -->
+    <div id="loadingBar" class="hidden h-1.5 w-full rounded-full bg-red-100 overflow-hidden">
+      <div class="h-full bg-red-600 animate-pulse w-full"></div>
+    </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full border-collapse text-left">
-          <thead>
-            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
-              <th class="py-3.5 px-4 font-extrabold w-12 text-center border-r border-slate-700">No</th>
-              <th class="py-3.5 px-5 font-extrabold w-full sm:w-[42%] border-r border-slate-700">
-                Pertanyaan Refleksi (Tetap)
-              </th>
-              <th class="py-3.5 px-5 font-extrabold w-full sm:w-[58%] bg-red-700">
-                Jawaban — <span id="headerNamaTerpilih" class="underline decoration-red-300">Memuat...</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody id="tableBody" class="divide-y divide-slate-200">
-            <tr>
-              <td colspan="3" class="py-16 px-6 text-center">
-                <div class="inline-flex flex-col items-center gap-2">
-                  <div class="w-8 h-8 border-4 border-red-600 border-t-transparent rounded-full animate-spin"></div>
-                  <p class="text-sm font-bold text-slate-600">Mengambil data dari Google Spreadsheet...</p>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- Area Status Awal / Error -->
+    <section id="statusSection" class="bg-white rounded-2xl shadow-xs border border-slate-200/90 py-14 px-5 text-center">
+      <div class="inline-flex flex-col items-center gap-2.5">
+        <div class="w-8 h-8 border-4 border-red-600 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-sm font-bold text-slate-600">Mengambil data dari Google Spreadsheet...</p>
       </div>
     </section>
 
+    <!-- Kontainer Hasil Data (Responsif: Kartu di HP, Tabel di Desktop) -->
+    <div id="contentArea" class="hidden space-y-3">
+
+      <!-- 1. TAMPILAN KHUSUS HP (< 768px): Sticky Header + Kartu Vertikal -->
+      <div class="md:hidden space-y-3">
+        <!-- Sticky Bar Nama Peserta Aktif saat Scroll di HP -->
+        <div class="sticky top-2 z-20 bg-slate-900/95 backdrop-blur-md text-white rounded-2xl px-3.5 py-2.5 shadow-lg flex items-center justify-between gap-2 border border-slate-700/80">
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-red-300">Jawaban Peserta</span>
+            <p id="mobileHeaderNama" class="text-sm font-extrabold truncate">-</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="mobileBtnPrev" onclick="navigateParticipant(-1, true)" aria-label="Peserta sebelumnya"
+              class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 disabled:opacity-35 flex items-center justify-center text-xs font-extrabold transition">
+              ◀
+            </button>
+            <button type="button" id="mobileBtnNext" onclick="navigateParticipant(1, true)" aria-label="Peserta berikutnya"
+              class="w-9 h-9 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 disabled:opacity-35 flex items-center justify-center text-xs font-extrabold transition">
+              ▶
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Kartu Pertanyaan & Jawaban (Lebar Penuh, Nyaman Dibaca di HP) -->
+        <div id="mobileCardsContainer" class="space-y-3"></div>
+      </div>
+
+      <!-- 2. TAMPILAN DESKTOP / TABLET (>= 768px): Tabel 3 Kolom -->
+      <section class="hidden md:block bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-extrabold w-14 text-center border-r border-slate-700">No</th>
+                <th class="py-3.5 px-5 font-extrabold w-[42%] border-r border-slate-700">
+                  Pertanyaan Refleksi (Tetap)
+                </th>
+                <th class="py-3.5 px-5 font-extrabold w-[58%] bg-red-700">
+                  Jawaban — <span id="desktopHeaderNama" class="underline decoration-red-300">-</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="desktopTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
   </main>
 
-  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 text-center text-xs text-slate-400 font-medium">
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 text-center text-xs text-slate-400 font-medium">
     Ruang Cerita Team Building & Fun Trip 2026 • SAMCHICK
   </footer>
 
@@ -154,19 +181,19 @@
     let currentSelectedName = "";
     let currentRows = [];
     let currentFontSizeClass = "text-[15px]";
-    const responseCache = {}; // Cache lokal sesi agar perpindahan nama yang sudah dibuka terasa instan
+    const responseCache = {};
 
-    async function fetchSheetData(nama = "", forceRefresh = false) {
+    async function fetchSheetData(nama = "", forceRefresh = false, scrollToTopContent = false) {
       setLoading(true);
 
-      // Gunakan cache jika sudah pernah dimuat dan bukan forceRefresh
       if (!forceRefresh && nama && responseCache[nama]) {
         const cached = responseCache[nama];
         currentSelectedName = cached.selectedNama;
         currentRows = cached.rows;
         updateDropdownSelection(currentSelectedName);
-        renderTable(currentSelectedName, currentRows);
+        renderContent(currentSelectedName, currentRows);
         setLoading(false);
+        if (scrollToTopContent) scrollToContentStart();
         return;
       }
 
@@ -188,7 +215,8 @@
           }
 
           populateDropdown(allNames, currentSelectedName);
-          renderTable(currentSelectedName, currentRows);
+          renderContent(currentSelectedName, currentRows);
+          if (scrollToTopContent) scrollToContentStart();
         } else {
           showErrorState(data.message || "Gagal memuat data dari Spreadsheet.");
         }
@@ -196,6 +224,13 @@
         showErrorState("Tidak dapat terhubung ke server Apps Script. Pastikan GAS_URL benar dan akses deployment disetel ke 'Anyone'.");
       } finally {
         setLoading(false);
+      }
+    }
+
+    function scrollToContentStart() {
+      const target = document.getElementById("contentArea");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
@@ -231,18 +266,17 @@
 
       populateDropdown(filtered, currentSelectedName);
 
-      // Jika hasil pencarian hanya 1 atau nama saat ini tidak ada di daftar filter, otomatis muat pilihan pertama
       if (filtered.length > 0 && !filtered.includes(currentSelectedName)) {
-        onSelectNama(filtered[0]);
+        onSelectNama(filtered[0], false);
       }
     }
 
-    function onSelectNama(nama) {
+    function onSelectNama(nama, scrollToTop = false) {
       if (!nama) return;
-      fetchSheetData(nama, false);
+      fetchSheetData(nama, false, scrollToTop);
     }
 
-    function navigateParticipant(step) {
+    function navigateParticipant(step, scrollToTop = false) {
       const selectEl = document.getElementById("namaSelect");
       const options = Array.from(selectEl.options).map(o => o.value).filter(Boolean);
       const idx = options.indexOf(currentSelectedName);
@@ -251,7 +285,7 @@
       const nextIdx = idx + step;
       if (nextIdx >= 0 && nextIdx < options.length) {
         selectEl.value = options[nextIdx];
-        onSelectNama(options[nextIdx]);
+        onSelectNama(options[nextIdx], scrollToTop);
       }
     }
 
@@ -260,27 +294,59 @@
       const options = Array.from(selectEl.options).map(o => o.value).filter(Boolean);
       const idx = options.indexOf(currentSelectedName);
 
-      document.getElementById("btnPrev").disabled = (idx <= 0);
-      document.getElementById("btnNext").disabled = (idx === -1 || idx >= options.length - 1);
+      const disablePrev = (idx <= 0);
+      const disableNext = (idx === -1 || idx >= options.length - 1);
+
+      document.getElementById("btnPrev").disabled = disablePrev;
+      document.getElementById("btnNext").disabled = disableNext;
+      document.getElementById("mobileBtnPrev").disabled = disablePrev;
+      document.getElementById("mobileBtnNext").disabled = disableNext;
     }
 
     function refreshLatestData() {
-      // Hapus cache agar menarik jawaban & nama terbaru dari Google Form
       Object.keys(responseCache).forEach(k => delete responseCache[k]);
       document.getElementById("searchNama").value = "";
-      fetchSheetData(currentSelectedName, true);
+      fetchSheetData(currentSelectedName, true, false);
     }
 
-    function renderTable(nama, rows) {
-      document.getElementById("headerNamaTerpilih").textContent = nama || "-";
-      const tbody = document.getElementById("tableBody");
+    function renderContent(nama, rows) {
+      const statusSec = document.getElementById("statusSection");
+      const contentArea = document.getElementById("contentArea");
 
       if (!rows || rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" class="py-12 text-center text-slate-400 font-semibold">Tidak ada data pertanyaan/jawaban ditemukan.</td></tr>`;
+        contentArea.classList.add("hidden");
+        statusSec.classList.remove("hidden");
+        statusSec.innerHTML = `<p class="text-sm font-semibold text-slate-400">Tidak ada data pertanyaan/jawaban ditemukan.</p>`;
         return;
       }
 
-      tbody.innerHTML = rows.map((row, index) => {
+      statusSec.classList.add("hidden");
+      contentArea.classList.remove("hidden");
+
+      document.getElementById("mobileHeaderNama").textContent = nama || "-";
+      document.getElementById("desktopHeaderNama").textContent = nama || "-";
+
+      // Render Kartu Vertikal untuk HP
+      const mobileContainer = document.getElementById("mobileCardsContainer");
+      mobileContainer.innerHTML = rows.map(row => `
+        <article class="bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
+          <div class="bg-slate-50/90 px-4 py-3 border-b border-slate-200/70 flex items-start gap-2.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-red-600 text-white text-xs font-extrabold shrink-0 mt-0.5">
+              ${row.no}
+            </span>
+            <h3 class="text-[13px] font-bold text-slate-700 leading-snug">
+              ${escapeHtml(row.pertanyaan)}
+            </h3>
+          </div>
+          <div class="px-4 py-3.5 ${currentFontSizeClass} font-medium text-slate-900 leading-relaxed answer-text">
+            ${escapeHtml(row.jawaban)}
+          </div>
+        </article>
+      `).join("");
+
+      // Render Tabel 3 Kolom untuk Desktop/Tablet
+      const desktopBody = document.getElementById("desktopTableBody");
+      desktopBody.innerHTML = rows.map((row, index) => {
         const rowBg = index % 2 === 0 ? "bg-white" : "bg-slate-50/70";
         return `
           <tr class="${rowBg} hover:bg-red-50/40 transition align-top">
@@ -302,12 +368,14 @@
       currentFontSizeClass = sizeClass;
       document.querySelectorAll(".font-btn").forEach(btn => {
         if (btn.dataset.size === sizeClass) {
-          btn.className = "font-btn px-2.5 py-1.5 rounded-lg bg-white text-red-700 shadow-sm transition";
+          btn.className = "font-btn px-3 py-1.5 rounded-lg bg-white text-red-700 shadow-sm transition";
         } else {
-          btn.className = "font-btn px-2.5 py-1.5 rounded-lg hover:bg-white/20 transition";
+          btn.className = "font-btn px-3 py-1.5 rounded-lg hover:bg-white/20 transition";
         }
       });
-      renderTable(currentSelectedName, currentRows);
+      if (currentRows.length > 0) {
+        renderContent(currentSelectedName, currentRows);
+      }
     }
 
     function setLoading(isLoading) {
@@ -327,13 +395,13 @@
     }
 
     function showErrorState(msg) {
-      document.getElementById("tableBody").innerHTML = `
-        <tr>
-          <td colspan="3" class="py-12 px-6 text-center">
-            <p class="text-sm font-extrabold text-red-600">⚠️ Terjadi Kesalahan</p>
-            <p class="text-xs text-slate-600 mt-1 max-w-md mx-auto">${escapeHtml(msg)}</p>
-          </td>
-        </tr>
+      const statusSec = document.getElementById("statusSection");
+      const contentArea = document.getElementById("contentArea");
+      contentArea.classList.add("hidden");
+      statusSec.classList.remove("hidden");
+      statusSec.innerHTML = `
+        <p class="text-sm font-extrabold text-red-600">⚠️ Terjadi Kesalahan</p>
+        <p class="text-xs text-slate-600 mt-1 max-w-md mx-auto">${escapeHtml(msg)}</p>
       `;
     }
 
@@ -345,9 +413,8 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Muat data otomatis saat halaman pertama kali dibuka
     window.addEventListener("DOMContentLoaded", () => {
-      fetchSheetData("", true);
+      fetchSheetData("", true, false);
     });
   </script>
 </body>
